@@ -12,8 +12,25 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.ProjectMobile">
         <activity
-            android:name=".ListActivity"
+            android:name=".SignUpActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".AdminMenuActivity"
             android:exported="false" />
+        <activity
+            android:name=".CustomerMenuActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AdminOrdersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CustomerOrdersActivity"
+            android:exported="false" />
+        <activity
+            android:name=".CartActivity"
+            android:exported="false" />
+        <!-- Removing ListActivity entirely as it is replaced -->
         <activity
             android:name=".MainActivity"
             android:exported="true"

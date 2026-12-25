@@ -15,6 +15,7 @@ class ItemAdapter(
     class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
         val title: TextView = view.findViewById(R.id.itemTitle)
         val description: TextView = view.findViewById(R.id.itemDescription)
+        val price: TextView = view.findViewById(R.id.itemPrice)
         val editButton: Button = view.findViewById(R.id.editButton)
     }
 
@@ -28,6 +29,8 @@ class ItemAdapter(
         val product = items[position]
         holder.title.text = product.title
         holder.description.text = product.description
+        holder.price.text = String.format("$%.2f", product.price)
+
         holder.editButton.setOnClickListener {
             onEditClick(position, product)
         }
