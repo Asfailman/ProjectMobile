@@ -1,13 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.QuickBite.Card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginHorizontal="16dp"
-    android:layout_marginVertical="8dp"
-    app:cardCornerRadius="12dp"
-    app:cardElevation="4dp"
-    android:backgroundTint="#FFFFFF">
+    android:layout_marginHorizontal="20dp"
+    android:layout_marginBottom="10dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -18,6 +16,7 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
             android:orientation="horizontal">
 
             <TextView
@@ -25,21 +24,22 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Order #1234"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:textColor="#172033" />
+                android:text="Order #QB-000000"
+                android:textColor="@color/qb_ink"
+                android:textSize="16sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/orderStatusText"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pending"
-                android:textStyle="bold"
-                android:textColor="#EA580C"
-                android:paddingHorizontal="12dp"
+                android:background="@drawable/bg_status_tag"
+                android:fontFamily="sans-serif-medium"
+                android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:background="#FFF3E0" />
+                android:text="Pending"
+                android:textColor="@color/qb_status_pending_text"
+                android:textSize="12sp" />
         </LinearLayout>
 
         <TextView
@@ -47,42 +47,186 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Customer: John"
-            android:textColor="#667085" />
+            android:text="Customer"
+            android:textColor="@color/qb_ink_muted"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/orderMetaText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:text="Takeaway • Cash at Counter"
+            android:textColor="@color/qb_ink_muted"
+            android:textSize="12sp" />
+
+        <TextView
+            android:id="@+id/orderDateText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="@color/qb_ink_muted"
+            android:textSize="12sp" />
+
+        <!-- Visual 4-step Order Tracker (Customer view) -->
+        <LinearLayout
+            android:id="@+id/orderTrackerContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="6dp"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/stepPendingBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@color/qb_primary" />
+
+                <View
+                    android:id="@+id/stepPreparingBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@color/qb_outline" />
+
+                <View
+                    android:id="@+id/stepReadyBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginEnd="4dp"
+                    android:layout_weight="1"
+                    android:background="@color/qb_outline" />
+
+                <View
+                    android:id="@+id/stepCompletedBar"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:background="@color/qb_outline" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Pending"
+                    android:textColor="@color/qb_ink_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Preparing"
+                    android:textColor="@color/qb_ink_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center"
+                    android:text="Ready"
+                    android:textColor="@color/qb_ink_muted"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="end"
+                    android:text="Completed"
+                    android:textColor="@color/qb_ink_muted"
+                    android:textSize="10sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginVertical="12dp"
+            android:background="@color/qb_outline" />
 
         <TextView
             android:id="@+id/orderItemsText"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="1x Burger, 2x Pizza"
-            android:textSize="14sp"
-            android:textColor="#172033" />
+            android:lineSpacingExtra="2dp"
+            android:text="1x Double Cheese Burger"
+            android:textColor="@color/qb_ink"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/orderDiscountText"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textColor="@color/qb_status_completed_text"
+            android:textSize="12sp"
+            android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
 
             <TextView
                 android:id="@+id/orderTotalText"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Total: $12.50"
+                android:text="Total: RM 0.00"
+                android:textColor="@color/qb_ink"
                 android:textSize="16sp"
-                android:textStyle="bold"
-                android:textColor="#2563EB" />
+                android:textStyle="bold" />
 
-            <Button
-                android:id="@+id/updateStatusButton"
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reorderButton"
+                style="@style/Widget.QuickBite.Button.Outlined"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Update"
-                style="?android:attr/borderlessButtonStyle"
-                android:textColor="#EA580C" />
+                android:minHeight="44dp"
+                android:paddingHorizontal="14dp"
+                android:text="Reorder"
+                android:visibility="gone" />
+
+            <ImageButton
+                android:id="@+id/deleteOrderButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_marginEnd="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_delete"
+                android:src="@drawable/ic_qb_delete"
+                android:visibility="gone"
+                app:tint="@color/qb_error" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/updateStatusButton"
+                style="@style/Widget.QuickBite.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp"
+                android:paddingHorizontal="14dp"
+                android:text="@string/action_update_status" />
         </LinearLayout>
     </LinearLayout>
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

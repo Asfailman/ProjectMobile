@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:checkableBehavior="none">
+        <item
+            android:id="@+id/drawer_track_order"
+            android:icon="@drawable/ic_qb_receipt"
+            android:title="Track My Order" />
+        <item
+            android:id="@+id/drawer_services"
+            android:icon="@drawable/ic_cat_combo"
+            android:title="Services" />
+        <item
+            android:id="@+id/drawer_our_food"
+            android:icon="@drawable/ic_cat_burger"
+            android:title="Our Food" />
+        <item
+            android:id="@+id/drawer_about_us"
+            android:icon="@drawable/ic_nav_home"
+            android:title="About Us" />
+        <item
+            android:id="@+id/drawer_help_support"
+            android:icon="@drawable/ic_nav_customers"
+            android:title="Help &amp; Support" />
+    </group>
+</menu>

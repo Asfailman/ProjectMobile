@@ -16,8 +16,16 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".AdminHubActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".AdminMenuActivity"
             android:exported="false" />
+        <activity
+            android:name=".CustomerHubActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".CustomerMenuActivity"
             android:exported="false" />

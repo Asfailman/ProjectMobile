@@ -29,7 +29,7 @@ class ItemAdapter(
         val product = items[position]
         holder.title.text = product.title
         holder.description.text = product.description
-        holder.price.text = String.format("$%.2f", product.price)
+        holder.price.text = FormatUtils.formatPrice(product.price)
 
         holder.editButton.setOnClickListener {
             onEditClick(position, product)
