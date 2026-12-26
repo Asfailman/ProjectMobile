@@ -18,7 +18,7 @@ import com.example.projectmobile.CategoryVisuals
         PointTransactionEntity::class,
         RewardItemEntity::class
     ],
-    version = 3,
+    version = 4,
     exportSchema = false
 )
 abstract class QuickBiteDatabase : RoomDatabase() {

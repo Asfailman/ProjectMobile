@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.projectmobile.data.MenuItemEntity
 
 class CustomerMenuAdapter(
@@ -40,7 +41,16 @@ class CustomerMenuAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val product = items[position]
-        holder.icon.setImageResource(CategoryVisuals.photoRes(product.imageKey))
+        val fallback = CategoryVisuals.photoRes(product.imageKey)
+        if (product.imageUrl.isNotBlank()) {
+            holder.icon.load(product.imageUrl) {
+                crossfade(true)
+                placeholder(fallback)
+                error(fallback)
+            }
+        } else {
+            holder.icon.setImageResource(fallback)
+        }
         holder.category.text = product.category
         holder.title.text = product.title
         holder.description.text = product.description

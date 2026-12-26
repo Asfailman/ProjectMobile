@@ -7,6 +7,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import coil.load
 import com.example.projectmobile.data.MenuItemEntity
 
 class AdminMenuAdapter(
@@ -37,12 +38,21 @@ class AdminMenuAdapter(
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
         val item = items[position]
-        holder.icon.setImageResource(CategoryVisuals.photoRes(item.imageKey))
+        val fallback = CategoryVisuals.photoRes(item.imageKey)
+        if (item.imageUrl.isNotBlank()) {
+            holder.icon.load(item.imageUrl) {
+                crossfade(true)
+                placeholder(fallback)
+                error(fallback)
+            }
+        } else {
+            holder.icon.setImageResource(fallback)
+        }
         val availability = if (item.isAvailable) "Available" else "Sold out"
         val featuredTag = if (item.isFeatured) " • Featured" else ""
         holder.meta.text = "${item.category} • $availability$featuredTag"
         holder.title.text = item.title
-        holder.price.text = FormatUtils.formatPrice(item.price)
+        holder.price.text = FormatUtils.formatRmExact(item.price)
 
         holder.editButton.setOnClickListener { onEditClick(item) }
         holder.deleteButton.setOnClickListener { onDeleteClick(item) }

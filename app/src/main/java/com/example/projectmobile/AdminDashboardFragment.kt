@@ -7,18 +7,34 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout
 import com.example.projectmobile.data.DashboardStats
 import com.example.projectmobile.data.QuickBiteRepository
+import com.example.projectmobile.network.UiState
+import com.example.projectmobile.network.WeatherHelper
+import com.example.projectmobile.network.WeatherSnapshot
+import com.example.projectmobile.viewmodel.AppViewModelFactory
+import com.example.projectmobile.viewmodel.WeatherViewModel
 import kotlinx.coroutines.launch
 
 class AdminDashboardFragment : Fragment() {
 
     private lateinit var repository: QuickBiteRepository
+    private lateinit var weatherViewModel: WeatherViewModel
+    private lateinit var swipeRefresh: SwipeRefreshLayout
+    private lateinit var weatherTitle: TextView
+    private lateinit var weatherSubtitle: TextView
+    private lateinit var weatherProgress: ProgressBar
+    private lateinit var weatherRetryBtn: Button
     private lateinit var totalRevenueText: TextView
     private lateinit var totalOrdersText: TextView
     private lateinit var activeQueueText: TextView
@@ -45,7 +61,13 @@ class AdminDashboardFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         repository = QuickBiteRepository(requireContext())
+        weatherViewModel = ViewModelProvider(this, AppViewModelFactory(requireContext()))[WeatherViewModel::class.java]
 
+        swipeRefresh = view.findViewById(R.id.adminDashboardSwipeRefresh)
+        weatherTitle = view.findViewById(R.id.adminWeatherTitle)
+        weatherSubtitle = view.findViewById(R.id.adminWeatherSubtitle)
+        weatherProgress = view.findViewById(R.id.adminWeatherProgress)
+        weatherRetryBtn = view.findViewById(R.id.adminWeatherRetryBtn)
         totalRevenueText = view.findViewById(R.id.totalRevenueText)
         totalOrdersText = view.findViewById(R.id.totalOrdersText)
         activeQueueText = view.findViewById(R.id.activeQueueText)
@@ -73,6 +95,48 @@ class AdminDashboardFragment : Fragment() {
         }
         view.findViewById<Button>(R.id.exportReportButton).setOnClickListener {
             shareSalesReport()
+        }
+        weatherRetryBtn.setOnClickListener { weatherViewModel.refresh() }
+        swipeRefresh.setColorSchemeResources(R.color.qb_primary)
+        swipeRefresh.setOnRefreshListener {
+            weatherViewModel.refresh()
+            loadStats()
+        }
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                weatherViewModel.state.collect { renderWeather(it) }
+            }
+        }
+    }
+
+    private fun renderWeather(state: UiState<WeatherSnapshot>) {
+        when (state) {
+            is UiState.Loading -> {
+                weatherProgress.visibility = View.VISIBLE
+                weatherRetryBtn.visibility = View.GONE
+                weatherTitle.setText(R.string.weather_loading)
+                weatherSubtitle.text = ""
+            }
+            is UiState.Success -> {
+                val w = state.data
+                weatherProgress.visibility = View.GONE
+                weatherRetryBtn.visibility = View.GONE
+                weatherTitle.text = "Kitchen advisory (${w.locationName}): ${WeatherHelper.formatTemperature(w.temperatureC)}, ${WeatherHelper.conditionLabel(w.weatherCode)}"
+                val cacheTag = if (state.isFromCache) " (cached ${FormatUtils.formatDateTime(w.fetchedAtMillis)})" else ""
+                weatherSubtitle.text = "${WeatherHelper.adminAdvisory(w.weatherCode)}$cacheTag"
+            }
+            is UiState.Error -> {
+                weatherProgress.visibility = View.GONE
+                weatherRetryBtn.visibility = View.VISIBLE
+                weatherTitle.text = "Weather unavailable"
+                weatherSubtitle.text = state.message
+            }
+            is UiState.Empty -> {
+                weatherProgress.visibility = View.GONE
+                weatherRetryBtn.visibility = View.VISIBLE
+                weatherTitle.text = "No weather data"
+                weatherSubtitle.text = state.message
+            }
         }
     }
 
@@ -140,6 +204,7 @@ class AdminDashboardFragment : Fragment() {
                 topSellingRecyclerView.visibility = View.VISIBLE
                 topSellingEmptyText.visibility = View.GONE
             }
+            swipeRefresh.isRefreshing = false
         }
     }
 
