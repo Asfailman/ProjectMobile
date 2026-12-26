@@ -1,0 +1,107 @@
+<resources>
+    <string name="app_name">QuickBite</string>
+
+    <!-- Brand / Auth -->
+    <string name="brand_wordmark">QuickBite</string>
+    <string name="login_headline">Sign in to order</string>
+    <string name="login_subtitle">Enter your customer or admin credentials.</string>
+    <string name="signup_headline">Create an account</string>
+    <string name="signup_subtitle">Register as a customer to place orders.</string>
+    <string name="label_username">Username</string>
+    <string name="label_username_or_email">Username or email</string>
+    <string name="label_email">Email</string>
+    <string name="label_password">Password</string>
+    <string name="label_confirm_password">Confirm password</string>
+    <string name="label_phone">Phone number (optional)</string>
+    <string name="pw_rule_length">At least 8 characters</string>
+    <string name="pw_rule_upper">Uppercase letter (A-Z)</string>
+    <string name="pw_rule_lower">Lowercase letter (a-z)</string>
+    <string name="pw_rule_digit">Number (0-9)</string>
+    <string name="pw_rule_special">Special character (!@#...)</string>
+    <string name="label_remember_me">Keep me signed in</string>
+    <string name="action_login">Sign in</string>
+    <string name="action_signing_in">Signing in...</string>
+    <string name="action_signup">Create account</string>
+    <string name="action_creating_account">Creating account...</string>
+    <string name="action_continue_guest">Continue as guest</string>
+    <string name="action_forgot_username">Forgot username?</string>
+    <string name="action_forgot_password">Forgot password?</string>
+    <string name="prompt_no_account">New here? Create an account</string>
+    <string name="prompt_have_account">Already registered? Sign in</string>
+
+    <!-- Account Recovery & Cooldown -->
+    <string name="forgot_password_title">Reset password</string>
+    <string name="forgot_password_message">Enter your registered email and we will send a password reset link.</string>
+    <string name="action_send_reset">Send reset link</string>
+    <string name="reset_email_sent">Reset link sent to %1$s. Check your inbox and spam folder.</string>
+    <string name="forgot_username_title">Find username</string>
+    <string name="forgot_username_message">Enter your registered email to look up your username.</string>
+    <string name="action_find_username">Look up username</string>
+    <string name="username_found_message">Your username is: %1$s</string>
+    <string name="cooldown_message">Too many failed attempts. Try again in %1$ds.</string>
+    <string name="firebase_missing_error">Firebase is not configured yet. Add app/google-services.json and rebuild.</string>
+
+    <!-- Guest Mode -->
+    <string name="guest_checkout_title">Sign in to place order</string>
+    <string name="guest_checkout_message">You can browse and build your cart as a guest. Sign in or create an account to submit your order.</string>
+    <string name="guest_orders_title">Sign in to view orders</string>
+    <string name="guest_orders_message">Orders are linked to your account. Sign in to track past and active orders.</string>
+
+    <!-- Common Actions -->
+    <string name="action_back">Go back</string>
+    <string name="action_logout">Sign out</string>
+    <string name="action_toggle_theme">Switch light or dark theme</string>
+    <string name="action_orders">Orders</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save item</string>
+    <string name="action_save_customer">Save customer</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_add_to_cart">Add</string>
+    <string name="action_sold_out">Sold out</string>
+    <string name="action_clear_filters">Clear filters</string>
+    <string name="action_update_status">Update status</string>
+    <string name="action_place_order">Place order</string>
+    <string name="action_browse_menu">Browse menu</string>
+    <string name="action_add_first_item">Add menu item</string>
+    <string name="action_review_pending">Review pending orders</string>
+
+    <!-- Customer Screens -->
+    <string name="menu_subtitle">Order fresh meals in RM</string>
+    <string name="search_menu_hint">Search burgers, chicken, combos...</string>
+    <string name="featured_label">Featured combo</string>
+    <string name="menu_filtered_empty_title">No matching dishes</string>
+    <string name="menu_filtered_empty_subtitle">Try a different keyword or switch back to All categories.</string>
+    <string name="cart_title">Your cart</string>
+    <string name="cart_empty_title">Your cart is empty</string>
+    <string name="cart_empty_subtitle">Add a dish from the menu to start an order.</string>
+    <string name="orders_title">My orders</string>
+    <string name="orders_empty_title">No orders placed yet</string>
+    <string name="orders_empty_subtitle">Orders you place from your cart will appear here with live status.</string>
+
+    <!-- Admin Hub -->
+    <string name="admin_hub_title">Admin Hub</string>
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_orders">Orders</string>
+    <string name="nav_customers">Customers</string>
+    <string name="admin_dashboard_subtitle">Performance overview from local database</string>
+    <string name="admin_menu_title">Kitchen menu</string>
+    <string name="admin_menu_subtitle">Manage dishes, categories, and RM prices</string>
+    <string name="admin_menu_empty_title">No menu items yet</string>
+    <string name="admin_menu_empty_subtitle">Tap the add button to publish your first dish.</string>
+    <string name="admin_orders_title">Customer orders</string>
+    <string name="admin_orders_subtitle">Filter orders, update status, or remove records</string>
+    <string name="admin_orders_empty_title">No incoming orders</string>
+    <string name="admin_orders_empty_subtitle">When customers place an order, it will show up here for status updates.</string>
+    <string name="admin_customers_subtitle">Manage registered and walk-in customer records</string>
+    <string name="admin_customers_empty_title">No customers recorded</string>
+    <string name="admin_customers_empty_subtitle">Customers appear here when they sign in or when you add one manually.</string>
+    <string name="search_customers_hint">Search by username or email...</string>
+    <string name="dashboard_top_selling_title">Top-selling items</string>
+    <string name="dashboard_top_selling_empty">No completed or active sales yet. Place an order to populate rankings.</string>
+    <string name="dashboard_status_title">Orders by status</string>
+    <string name="dashboard_catalog_title">Catalog and customers</string>
+    <string name="add_product_desc">Add new menu item</string>
+    <string name="add_customer_desc">Add customer</string>
+</resources>

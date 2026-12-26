@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Warm Diner - Dark Palette (WCAG AA verified) -->
+    <color name="qb_bg">#171412</color>
+    <color name="qb_surface">#221D1A</color>
+    <color name="qb_surface_alt">#2C2622</color>
+    <color name="qb_outline">#3F3731</color>
+
+    <color name="qb_ink">#F5EFE8</color>
+    <color name="qb_ink_muted">#B9ADA3</color>
+
+    <color name="qb_primary">#E06D44</color>
+    <color name="qb_on_primary">#1A120E</color>
+    <color name="qb_primary_container">#442318</color>
+    <color name="qb_on_primary_container">#F5EFE8</color>
+
+    <color name="qb_status_pending_text">#F5EFE8</color>
+    <color name="qb_status_pending_bg">#442318</color>
+
+    <color name="qb_status_preparing_text">#7CB7BC</color>
+    <color name="qb_status_preparing_bg">#1D3437</color>
+
+    <color name="qb_status_ready_text">#F0C674</color>
+    <color name="qb_status_ready_bg">#3B2E14</color>
+
+    <color name="qb_status_completed_text">#7EC493</color>
+    <color name="qb_status_completed_bg">#1C3223</color>
+
+    <color name="qb_error">#E57A7A</color>
+    <color name="qb_error_bg">#3A1F1F</color>
+</resources>

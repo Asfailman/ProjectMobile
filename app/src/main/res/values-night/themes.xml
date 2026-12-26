@@ -1,0 +1,25 @@
+<resources>
+    <style name="Base.Theme.ProjectMobile" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/qb_primary</item>
+        <item name="colorOnPrimary">@color/qb_on_primary</item>
+        <item name="colorPrimaryContainer">@color/qb_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/qb_on_primary_container</item>
+        <item name="colorSecondary">@color/qb_ink</item>
+        <item name="colorOnSecondary">@color/qb_surface</item>
+        <item name="colorSecondaryContainer">@color/qb_surface_alt</item>
+        <item name="colorOnSecondaryContainer">@color/qb_ink</item>
+        <item name="colorSurface">@color/qb_surface</item>
+        <item name="colorOnSurface">@color/qb_ink</item>
+        <item name="colorOnSurfaceVariant">@color/qb_ink_muted</item>
+        <item name="colorSurfaceVariant">@color/qb_surface_alt</item>
+        <item name="colorOutline">@color/qb_outline</item>
+        <item name="colorError">@color/qb_error</item>
+        <item name="android:colorBackground">@color/qb_bg</item>
+        <item name="android:windowBackground">@color/qb_bg</item>
+        <item name="android:statusBarColor">@color/qb_bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="materialButtonStyle">@style/Widget.QuickBite.Button</item>
+        <item name="textInputStyle">@style/Widget.QuickBite.TextInputLayout</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.QuickBite.Dialog</item>
+    </style>
+</resources>

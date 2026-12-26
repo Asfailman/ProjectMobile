@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/customerDrawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/qb_bg">
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <!-- Compact Top Bar with Burger Icon -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="12dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="10dp">
+
+                <ImageButton
+                    android:id="@+id/burgerMenuButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Open navigation menu"
+                    android:src="@drawable/ic_qb_hamburger"
+                    app:tint="@color/qb_ink" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/customerHeaderTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-condensed"
+                        android:letterSpacing="-0.02"
+                        android:text="@string/brand_wordmark"
+                        android:textColor="@color/qb_ink"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/customerHeaderSubtitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Fresh meals in RM"
+                        android:textColor="@color/qb_ink_muted"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <ImageButton
+                    android:id="@+id/themeToggleButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/action_toggle_theme"
+                    android:src="@drawable/ic_qb_theme"
+                    app:tint="@color/qb_ink" />
+
+                <FrameLayout
+                    android:id="@+id/topBagButton"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:clickable="true"
+                    android:contentDescription="Open Order Now cart"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_qb_bag"
+                        app:tint="@color/qb_ink" />
+
+                    <TextView
+                        android:id="@+id/topBagBadge"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="top|end"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_brand_mark"
+                        android:gravity="center"
+                        android:text="0"
+                        android:textColor="@color/qb_on_primary"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+                </FrameLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/qb_outline" />
+
+            <!-- Fragment Container (bottom padding reserved for floating glass bar) -->
+            <FrameLayout
+                android:id="@+id/customerFragmentContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Real-Time Frosted Glass Floating Bottom Navigation Bar (antislop R-10: 1 of 2 glass accents) -->
+        <com.example.projectmobile.FrostedGlassContainer
+            android:id="@+id/glassBottomBarContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginHorizontal="14dp"
+            android:layout_marginBottom="12dp"
+            android:elevation="10dp">
+
+            <!-- Sliding Liquid-Glass Active Tab Pill -->
+            <View
+                android:id="@+id/glassActivePill"
+                android:layout_width="72dp"
+                android:layout_height="56dp"
+                android:layout_gravity="top|start"
+                android:background="@drawable/bg_glass_active_pill" />
+
+            <com.google.android.material.bottomnavigation.BottomNavigationView
+                android:id="@+id/customerBottomNav"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@android:color/transparent"
+                app:elevation="0dp"
+                app:itemActiveIndicatorStyle="@null"
+                app:itemIconTint="@color/selector_nav_icon"
+                app:itemPaddingBottom="10dp"
+                app:itemPaddingTop="10dp"
+                app:itemRippleColor="@android:color/transparent"
+                app:itemTextColor="@color/selector_nav_text"
+                app:labelVisibilityMode="labeled"
+                app:menu="@menu/menu_customer_bottom_nav" />
+        </com.example.projectmobile.FrostedGlassContainer>
+    </FrameLayout>
+
+    <!-- Slide-Out Navigation Drawer -->
+    <com.google.android.material.navigation.NavigationView
+        android:id="@+id/customerNavigationView"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="@color/qb_surface"
+        app:headerLayout="@layout/nav_drawer_header"
+        app:itemIconTint="@color/qb_primary"
+        app:itemTextColor="@color/qb_ink"
+        app:menu="@menu/menu_customer_drawer" />
+</androidx.drawerlayout.widget.DrawerLayout>
