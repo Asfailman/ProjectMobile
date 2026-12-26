@@ -104,4 +104,20 @@
     <string name="dashboard_catalog_title">Catalog and customers</string>
     <string name="add_product_desc">Add new menu item</string>
     <string name="add_customer_desc">Add customer</string>
+
+    <!-- REST API Features -->
+    <string name="action_retry">Retry</string>
+    <string name="action_import_api">Import from API</string>
+    <string name="action_import_to_menu">Import</string>
+    <string name="action_view_recipe">View details</string>
+    <string name="discover_title_customer">Global dishes</string>
+    <string name="discover_subtitle_customer">Browse live recipes from TheMealDB for inspiration</string>
+    <string name="discover_title_admin">Import dishes</string>
+    <string name="discover_subtitle_admin">Search TheMealDB and add dishes to your local menu</string>
+    <string name="discover_search_hint">Search chicken, beef, burger, pasta...</string>
+    <string name="weather_loading">Loading live weather for UTeM Melaka...</string>
+    <string name="weather_retry_hint">Tap retry to refresh live weather</string>
+    <string name="discover_loading">Loading dishes from TheMealDB...</string>
+    <string name="discover_empty_title">No dishes found</string>
+    <string name="discover_error_title">Could not load dishes</string>
 </resources>

@@ -73,6 +73,9 @@ class AdminMenuFragment : Fragment() {
         view.findViewById<FloatingActionButton>(R.id.adminAddMenuFab).setOnClickListener {
             showProductDialog(null)
         }
+        view.findViewById<View>(R.id.adminImportApiButton).setOnClickListener {
+            startActivity(MealDiscoveryActivity.createIntent(requireContext(), MealDiscoveryActivity.MODE_ADMIN))
+        }
 
         loadMenu()
 
@@ -80,6 +83,11 @@ class AdminMenuFragment : Fragment() {
             arguments?.putBoolean(ARG_OPEN_ADD, false)
             showProductDialog(null)
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        loadMenu()
     }
 
     private fun setupCategoryChips() {

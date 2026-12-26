@@ -1,14 +1,31 @@
 package com.example.projectmobile
 
+import com.example.projectmobile.network.CurrencyHelper
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
 object FormatUtils {
 
+    @Volatile
+    private var activeCurrency: String = CurrencyHelper.DEFAULT_CODE
+
+    @Volatile
+    private var activeRates: Map<String, Double> = emptyMap()
+
+    fun updateDisplayCurrency(code: String, rates: Map<String, Double>) {
+        activeCurrency = code
+        activeRates = rates
+    }
+
+    fun getActiveCurrency(): String = activeCurrency
+
     fun formatPrice(amount: Double): String {
-        val safeAmount = if (amount.isNaN() || amount < 0.0) 0.0 else amount
-        return String.format(Locale.US, "RM %.2f", safeAmount)
+        return CurrencyHelper.formatAmount(amount, activeCurrency, activeRates)
+    }
+
+    fun formatRmExact(amount: Double): String {
+        return CurrencyHelper.formatAmount(amount, CurrencyHelper.DEFAULT_CODE, emptyMap())
     }
 
     fun formatDateTime(epochMillis: Long): String {

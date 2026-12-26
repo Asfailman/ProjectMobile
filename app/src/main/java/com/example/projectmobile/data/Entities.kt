@@ -16,6 +16,7 @@ data class MenuItemEntity(
     val isAvailable: Boolean = true,
     val isFavorite: Boolean = false,
     val imageKey: String = "dish",
+    val imageUrl: String = "",
     val createdAt: Long = System.currentTimeMillis()
 )
 

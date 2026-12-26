@@ -29,6 +29,18 @@
                 android:maxLines="1" />
         </com.google.android.material.textfield.TextInputLayout>
 
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/adminImportApiButton"
+            style="@style/Widget.QuickBite.Button.Outlined"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="10dp"
+            android:minHeight="48dp"
+            android:text="@string/action_import_api"
+            app:icon="@drawable/ic_qb_download"
+            app:iconGravity="textStart" />
+
         <HorizontalScrollView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
